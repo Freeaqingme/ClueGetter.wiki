@@ -80,3 +80,22 @@ available. If they're not available, it will scan the regexes to see if
 any of these match. You can have millions of regular quotas, but it is
 generally not expected to have more than a few regex based quotas. Performance
 will be O(N).
+
+## Redis
+In early versions of ClueGetter all sliding windows and current usages were accounted for using the RDBMS. It turned out though that the ACID capabilities the RDBMS provides were both unnecessary and somewhat of a bottleneck once a particular IP started spamming hundreds of messages per second. As such, you're now strongly advised to enable Redis when you want to use the quota functionality. Using the RDBMS without Redis will soon not be supported any more with the Quotas module.
+
+Currently, ClueGetter will automatically import all quotas every few minutes from the RDBMS into Redis. Just insert it into the RDBMS and ClueGetter will pick it up from there. The quotas module was designed in such a way that it will continue functioning, even if the RDBMS becomes unavailable.
+
+## Configuration
+```
+[quotas]
+# Enable the Quota module
+enabled = false
+
+# Factors to account for. 
+account-client-address = true
+account-sender = false
+account-recipient = false
+account-sasl-username = false
+```
+
