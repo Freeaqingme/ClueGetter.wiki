@@ -1,5 +1,9 @@
 The quotas module allows to set arbitrary limits on various factors, where the
-limits can be different per (predefined) factor value.
+limits can be different per (predefined) factor value. A sliding window with an
+accuracy of 1 second is used. Common use cases are rate limiting (X messages per
+30 seconds), or e.g. daily quotas for customers per 24 hours (scenario outlined
+below). If a message has multiple recipient, the number of recipients will be
+accounted for, rather than just the number of messages.
 
 Currently supported factors:
 * Client Address: The IP of the connecting client.
