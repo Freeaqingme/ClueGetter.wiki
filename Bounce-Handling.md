@@ -1,4 +1,3 @@
-# Bounce Handling
 It's possible to track all bounces and deferred messages. To accomplish this,
 you need to add some configuration to Postfix.
 
