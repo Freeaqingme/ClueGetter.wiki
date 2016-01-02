@@ -23,12 +23,12 @@ To implement this scenario you'd make sure your database contains the following
 entries.
 ```
 quota:
-+-----+----------------+----------------+----------+---------+------------+
-| id  | selector       | value          | is_regex | profile | instigator |
-+-----+----------------+----------------+----------+---------+------------+
-|   1 | sasl_username  | john@doe.com   |        0 |       1 |       NULL |
-|   2 | sasl_username  | jane@doe.com   |        0 |       2 |       NULL |
-+-----+----------------+----------------+----------+---------+------------+
++-----+----------------+----------------+----------+---------+
+| id  | selector       | value          | is_regex | profile |
++-----+----------------+----------------+----------+---------+
+|   1 | sasl_username  | john@doe.com   |        0 |       1 |
+|   2 | sasl_username  | jane@doe.com   |        0 |       2 |
++-----+----------------+----------------+----------+---------+
 
 quota_profile:
 +----+----------------------------+
@@ -55,9 +55,10 @@ quota_profile_period:
 +----+---------+--------+-------+
 ```
 
-The *quota_class* table allows to group multiple quota profiles together. In the
-future this will be used to (optionally) automatically move set quotas up (or
-down) to a different profile within that class.
+The *quota_class* table allows to group multiple quota profiles together. This
+can be used to automatically promote a user to another quota profile if the volume
+of legit email increases, as long as the other quota profile is in the same quota
+class.
 
 ### Regexes
 Some times it's not possible to know all the factor values that you need a quota
@@ -66,30 +67,16 @@ addresses. For this reason, you can use a regex in the quota table,
 
 That could look like this:
 ```
-+-----+----------------+----------------+----------+---------+------------+
-| id  | selector       | value          | is_regex | profile | instigator |
-+-----+----------------+----------------+----------+---------+------------+
-|   1 | client_address | 127.0.0.1      |        0 |       3 |       NULL |
-|   2 | client_address | ^.*$           |        1 |       4 |       NULL |
-+-----+----------------+----------------+----------+---------+------------+
++-----+----------------+----------------+----------+---------+
+| id  | selector       | value          | is_regex | profile |
++-----+----------------+----------------+----------+---------+
+|   1 | client_address | 127.0.0.1      |        0 |       3 |
+|   2 | client_address | ^.*$           |        1 |       4 |
++-----+----------------+----------------+----------+---------+
 ```
 
-Now, assuming you also enabled *quotas.account-client-address* in the
-configuration. Whenever a message comes in, ClueGetter will first check if there
-is a row where
-```selector = 'client_address' AND value = '<IP>' AND is_regex = 0```
-
-If there is no such row, it will check for rows where
-```selector = 'client_address' AND is_regex = 1```
-
-In case there is a message from an IP not seen before, the quota table will look
-as follows after processing it:
-```
-+-----+----------------+----------------+----------+---------+------------+
-| id  | selector       | value          | is_regex | profile | instigator |
-+-----+----------------+----------------+----------+---------+------------+
-|   1 | client_address | 127.0.0.1      |        0 |       3 |       NULL |
-|   2 | client_address | ^.*$           |        1 |       4 |       NULL |
-|   3 | client_address | 127.0.0.128    |        0 |       4 |          2 |
-+-----+----------------+----------------+----------+---------+------------+
-```
+ClueGetter will first use the regular (non-is_regex) quotas if they're
+available. If they're not available, it will scan the regexes to see if
+any of these match. You can have millions of regular quotas, but it is
+generally not expected to have more than a few regex based quotas. Performance
+will be O(N).
