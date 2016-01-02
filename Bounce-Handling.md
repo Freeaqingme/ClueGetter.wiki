@@ -18,7 +18,7 @@ Afterwards, all that needs to be done is update the ClueGetter config,
 This feature can be used independently from any of the other modules. It does
 not rely on having an archive of your email or the Milter functionality.
 
-# Configuration
+## Configuration
 ```
 [bounceHandler]
 enabled     = false
