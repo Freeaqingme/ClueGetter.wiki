@@ -9,7 +9,7 @@ bounce_notice_recipient = bounce-processing
 
 In your aliases file (don't forget to run *postalias*):
 ```
-bounce-processing: "|/bin/telnet 127.0.0.1 10034"
+bounce-processing: "|/usr/bin/telnet 127.0.0.1 10034"
 ```
 
 Afterwards, all that needs to be done is update the ClueGetter config,
