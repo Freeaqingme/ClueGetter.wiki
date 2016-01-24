@@ -24,4 +24,8 @@ not rely on having an archive of your email or the Milter functionality.
 enabled     = false
 listen-port = 10034
 listen-host = "127.0.0.1"
+
+# For debugging purposes a directory can be specified to persist a copy
+# of all incoming delivery reports.
+# dump-dir = "/var/cache/cluegetter/deliveryreports"
 ```
