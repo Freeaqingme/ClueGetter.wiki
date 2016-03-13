@@ -9,20 +9,19 @@ Following the configuration above, it will register the module as lua-something 
 
 This script outlines all the available calls that are available:
 ```
+
 function milterCheck(message)
 
-    print(message:getFrom())
-    print(message:getQueueId())
+    print("Queue Id:", message:getQueueId())
+    print("From:\t", message:getFrom())
 
     for i,v in pairs(message:getRcpt()) do
-        print(v)
+        print("Recipient:", v)
     end
 
     print("Headers:")
     for i,v in pairs(message:getHeaders()) do
-        print(v:getKey())
-        print(v:getValue())
-        print("")
+        print("\t", v:getKey(), v:getValue())
     end
 
     print("Body:")
