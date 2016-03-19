@@ -10,8 +10,14 @@ Following the configuration above, it will register the module as lua-something 
 This script outlines all the available calls that are available:
 ```
 
-function milterCheck(message)
+local testMsg = {
+    _VERSION     = 'testMsg v1.0.0',
+    _DESCRIPTION = 'This is a basic module that demonstrates the ClueGetter LUA functionality',
+    _URL         = 'https://github.com/Freeaqingme/ClueGetter',
+    _LICENSE     = '2-clause BSD license'
+}
 
+testMsg.milterCheck = function(message)
     print("Queue Id:", message:getQueueId())
     print("From:\t", message:getFrom())
 
@@ -27,8 +33,8 @@ function milterCheck(message)
     print("Body:")
     print(message:getBody())
 
-    -- score must be one of PERMIT, TEMPFAIL, REJECT, ERROR.
-    -- Second and third argument are the rejection message and score. 
     return "REJECT", "We think it's spam!", 2.00
 end
+
+return testMsg
 ```
