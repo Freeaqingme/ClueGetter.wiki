@@ -5,6 +5,7 @@ ClueGetter provides a means of tracking mail throughout your mail cluster. It us
 * [[Quotas|quotas]] - Limit the number of emails (per ip, sasl user, recipient, sender) over an arbitrary amount of time. Can also be used for rate limiting purposes.
 * [[SpamAssassin|spamassassin]] - Determine whether an email is SPAM through SpamAssassin.
 * [[Rspamd|rspamd]] - Determine whether an email is SPAM through Rspamd. Can be used alongside the SpamAssassin module.
+* [[clamav|ClamAV/Clamd]] - Scan the message for viruses, malware, etc.
 * [[Greylisting|greylisting]] - Ask a server to try again in a bit if it wasn't seen before and the mail looks spammy.
 * [[Bounce Handling]] - Keep track of what emails were rejected by remote MTAs and for what reasons.
 * [[Abusers|abusers]] - Present a list of users in the web interface who had an unusual amount of email rejected. Usually these users have been hacked, or are otherwise malicious.
