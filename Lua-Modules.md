@@ -48,7 +48,7 @@ return testMsg
 ```
 
 ## Session Config
-Each session carries a (partial) copy of the global configuration. This allows to override specific configuration settings on a per-session (or even per-message) basis. Currently, the following settings can be overridden through the session::config(<key>, [<value>]) call:
+Each session carries a (partial) copy of the global configuration. This allows to override specific configuration settings on a per-session (or even per-message) basis. Currently, the following settings can be overridden through the session::config(&lt;key>, [&lt;value>]) call:
 
 | Key        | Value type           | Allowed values  |
 | ------------- |:-------------:| -----:|
