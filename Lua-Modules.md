@@ -5,7 +5,7 @@ enabled = true
 script = ./lua/something.lua
 ```
 
-Following the configuration above, it will register the module as lua-something internally.
+Following the configuration above, it will register the module as _lua-something_ internally.
 
 This script outlines all the available calls that are available:
 ```
@@ -36,5 +36,22 @@ testMsg.milterCheck = function(message)
     return "REJECT", "We think it's spam!", 2.00
 end
 
+-- Retrieve & modify the SessionConfig object
+module.sessionConfigure = function(session)
+    print(session:config("Dkim.Sign")) -- prints 'optional'
+    print(session:config("Dkim.Sign", "required"))
+    print(session:config("Dkim.Sign")) -- prints 'required'
+end
+
+
 return testMsg
 ```
+
+## Session Config
+Each session carries a (partial) copy of the global configuration. This allows to override specific configuration settings on a per-session (or even per-message) basis. Currently, the following settings can be overridden through the session::config(<key>, [<value>]) call:
+
+| Key        | Value type           | Allowed values  |
+| ------------- |:-------------:| -----:|
+| Dkim.Sign      | string | 'required', 'optional', 'none' |
+| Greylisting.Enabled | bool      | |
+
