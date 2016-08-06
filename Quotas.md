@@ -8,8 +8,12 @@ accounted for, rather than just the number of messages.
 Currently supported factors:
 * Client Address: The IP of the connecting client.
 * Sender: The email address of the party sending the email.
+* Sender Domain: The domain part of the sending email address
+* Sender SLD: The Second-Level Domain of the sender (e.g. example.org for foo.bar.example.org)
 * Recipient: The email address of the recipient.
-* Sasl Username: The SASL Username that was used to connect to.
+* Recipient Domain: The domain part of the recipient.
+* Recipient SLD: The Second-Level Domain of the recipient.
+* Sasl Username: The SASL Username that was used to connect with.
 
 Each combination of predefined factor and factor value (stored in the *quota*
 table) is assigned a quota profile. Next, a quota profile has one or more profile
@@ -99,7 +103,11 @@ enabled = false
 # Factors to account for. 
 account-client-address = true
 account-sender = false
+account-sender-domain = false
+account-sender-sld = false
 account-recipient = false
+account-recipient-domain = false
+account-recipient-sld = false
 account-sasl-username = false
 ```
 
