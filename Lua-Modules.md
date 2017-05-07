@@ -37,7 +37,7 @@ testMsg.milterCheck = function(message)
 end
 
 -- Retrieve & modify the SessionConfig object
-module.sessionConfigure = function(session)
+testMsg.sessionConfigure = function(session)
     print(session:config("Dkim.Sign")) -- prints 'optional'
     print(session:config("Dkim.Sign", "required"))
     print(session:config("Dkim.Sign")) -- prints 'required'
