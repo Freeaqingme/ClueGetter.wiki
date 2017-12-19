@@ -1,19 +1,19 @@
 It's possible to track all bounces and deferred messages. To accomplish this,
 you need to add some configuration to Postfix.
 
-Main.cf:
+**main.cf**:
 ```
 notify_classes = resource, software, bounce, data, delay, protocol
 bounce_notice_recipient = bounce-processing
 ```
 
-In your aliases file (don't forget to run *postalias*):
+In your `/etc/aliases` file (don't forget to run *postalias* afterwards):
 ```
 bounce-processing: "|/usr/bin/cluegetter bouncehandler submit"
 ```
 
 Afterwards, all that needs to be done is update the ClueGetter config,
- set *enabled=true* in the bounceHandler section and give it a restart.
+set `enabled=true` in the 'bounceHandler' section and give it a restart.
  
 This feature can be used independently from any of the other modules. It does
 not rely on having an archive of your email or the Milter functionality.
